@@ -50,28 +50,31 @@ class _MyHomePageState extends State<MyHomePage> {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: <Widget>[
-            Padding(
-              padding: EdgeInsets.all(10),
-              child: DecoratedBox(
-                decoration:
-                    BoxDecoration(color: Color.fromARGB(92, 51, 23, 180)),
-                child: Text(
-                  'Tayná',
-                  style: TextStyle(fontSize: 30),
-                ),
-              ),
-            ),
-            Padding(
-              padding: EdgeInsets.all(10),
-              child: DecoratedBox(
-                decoration: BoxDecoration(color: Color(0x96078c07)),
-                child: Text(
-                  'Carol',
-                  style: TextStyle(fontSize: 30),
-                ),
-              ),
-            )
+            NomeAmigo('Tayná'),
+            NomeAmigo('Carol'),
+            NomeAmigo('Bruno'),
+            NomeAmigo('Pedro'),
+            NomeAmigo('Paulo'),
           ],
+        ),
+      ),
+    );
+  }
+}
+
+class NomeAmigo extends StatelessWidget {
+  final String text;
+  const NomeAmigo(this.text);
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: EdgeInsets.all(10),
+      child: DecoratedBox(
+        decoration: BoxDecoration(color: Color.fromARGB(92, 51, 23, 180)),
+        child: Text(
+          text,
+          style: TextStyle(fontSize: 50),
         ),
       ),
     );
